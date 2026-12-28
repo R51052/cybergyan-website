@@ -45,7 +45,7 @@ public class AdminDataInitializer {
 
             if (initialPassword.length() < 6) {
                 throw new IllegalStateException(
-                    "Initial admin password must contain at least 12 characters."
+                    "Initial admin password must contain at least 6 characters."
                 );
             }
 
@@ -62,3 +62,4 @@ public class AdminDataInitializer {
         };
     }
 }
+
