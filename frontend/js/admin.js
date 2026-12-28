@@ -1,11 +1,11 @@
 /* ==========================================================
-   CyberGyan — Admin Panel Client Script (Vanilla JS)
+   CyberGyan â€” Admin Panel Client Script (Vanilla JS)
    Manages Contacts and Events via server-managed HttpOnly
    session cookies + CSRF header. Never stores secrets locally.
    ========================================================== */
 
-const API_ORIGIN = "http://127.0.0.1:8080";
-const API_BASE_URL = `${API_ORIGIN}/api`;
+
+
 
 const MAX_POSTER_BYTES = 5 * 1024 * 1024;
 
@@ -142,7 +142,7 @@ async function initLoginPage() {
             return;
         }
     } catch {
-        // Backend unreachable — surface error on submit.
+        // Backend unreachable â€” surface error on submit.
     }
 
     if (toggleBtn && passwordInput) {
@@ -433,8 +433,8 @@ async function loadDashboard() {
         const archivedEvents = data.archivedEvents ?? 0;
         document.getElementById("statTotalEvents").textContent = String(totalEvents);
         document.getElementById("statEventsBreakdown").textContent =
-            `Published: ${publishedEvents} • Draft: ${draftEvents} • Archived: ${archivedEvents}`
-            + (data.featuredEventTitle ? ` • Featured: ${data.featuredEventTitle}` : "");
+            `Published: ${publishedEvents} â€¢ Draft: ${draftEvents} â€¢ Archived: ${archivedEvents}`
+            + (data.featuredEventTitle ? ` â€¢ Featured: ${data.featuredEventTitle}` : "");
 
         document.getElementById("navContactsBadge").textContent = String(data.totalContacts ?? 0);
         document.getElementById("navEventsBadge").textContent = String(totalEvents);
@@ -679,7 +679,7 @@ function renderEventsTable() {
                     ${formatDateOnly(ev.eventDate)}
                     ${ev.eventTime ? `<span class="cell-sub">${escapeHtml(ev.eventTime)}</span>` : ""}
                 </td>
-                <td>${escapeHtml(ev.location || "—")}</td>
+                <td>${escapeHtml(ev.location || "â€”")}</td>
                 <td>${statusBadge}</td>
                 <td>${regBadge}</td>
                 <td>
@@ -1418,7 +1418,7 @@ function showToast(message, isError = false) {
 }
 
 function formatDateOnly(value) {
-    if (!value) return "—";
+    if (!value) return "â€”";
     const [y, m, d] = String(value).split("-").map(Number);
     if (!y || !m || !d) return escapeHtml(String(value));
     const date = new Date(y, m - 1, d);
@@ -1426,7 +1426,7 @@ function formatDateOnly(value) {
 }
 
 function formatDateTime(value) {
-    if (!value) return "—";
+    if (!value) return "â€”";
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return escapeHtml(String(value));
     return date.toLocaleString("en-IN", {

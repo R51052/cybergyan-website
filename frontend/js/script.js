@@ -1,6 +1,6 @@
 
 
-const API_BASE_URL = "http://localhost:8080/api";
+
 const LEARNING_AREAS = [
     {
         num: "01",
@@ -64,13 +64,13 @@ const PERKS_DATA = [
     { title: "Career Opportunities", image: "images/general/perk-career.jpg", description: "Explore cybersecurity roles with job alerts, internship updates, and industry mentorship." }
 ];
 
-// Original Events — Past conference clearly closed; placeholder for next event
+// Original Events â€” Past conference clearly closed; placeholder for next event
 const EVENTS_DATA = [
     {
         id: "cybergyan-conf-2025",
         title: "Cyber Gyan Conference 2025",
         status: "past",
-        statusLabel: "PAST EVENT • CLOSED",
+        statusLabel: "PAST EVENT â€¢ CLOSED",
         date: "13 September 2025",
         location: "Online Meet",
         image: "images/events/conference-agenda.jpg",
@@ -455,7 +455,7 @@ async function initEvents() {
             title: ev.title || "Untitled Event",
             status: isPast ? "past" : "upcoming",
             statusLabel: isPast ? "COMPLETED EVENT" : "UPCOMING EVENT",
-            date: formatEventDate(ev.eventDate) + (ev.eventTime ? ` • ${ev.eventTime}` : ""),
+            date: formatEventDate(ev.eventDate) + (ev.eventTime ? ` â€¢ ${ev.eventTime}` : ""),
             sortDate: ev.eventDate || "",
             location: ev.location || "",
             image: resolvePosterUrl(ev.posterUrl),
@@ -525,7 +525,7 @@ async function initEvents() {
                 : ev.status === "past"
                     ? (ev.source === "static" ? "Registration Closed" : "Event Completed")
                     : (ev.isPlaceholder ? "Awaiting Official Date" : "Published Event");
-            const metaText = ev.location ? `${ev.date} • ${ev.location}` : ev.date;
+            const metaText = ev.location ? `${ev.date} â€¢ ${ev.location}` : ev.date;
 
             const hasCustomPoster = Boolean(ev.image);
             const displayImage = hasCustomPoster ? ev.image : FALLBACK_POSTER;
@@ -607,7 +607,7 @@ async function initEvents() {
             render(currentFilter);
         }
     } catch {
-        // Backend unreachable — preserved brochure placeholder remains displayed.
+        // Backend unreachable â€” preserved brochure placeholder remains displayed.
     }
 }
 
@@ -701,7 +701,7 @@ function initModal() {
 
     const openAgendaModal = () => openInfoModal({
         image: "images/events/conference-agenda.jpg",
-        badge: "PAST EVENT • 13 SEP 2025",
+        badge: "PAST EVENT â€¢ 13 SEP 2025",
         badgeClass: "status-past",
         title: "Cyber Gyan Conference 2025 Agenda",
         description: "Official online meet agenda preserved from cybergyan.co.in (broucher2.html). Registration for this past session is closed.",
