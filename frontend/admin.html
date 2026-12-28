@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Dashboard | CyberGyan</title>
+
+    <link rel="icon" type="image/png" href="images/logo/cybergyan-logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="dashboard">
+
+    <div class="admin-bg" aria-hidden="true">
+        <div class="admin-glow admin-glow-1"></div>
+        <div class="admin-glow admin-glow-2"></div>
+    </div>
+
+    <!-- Session verification gate so unauthenticated users don't see a flash of the dashboard -->
+    <div class="auth-loading" id="authGate">
+        <img src="images/logo/cybergyan-logo.png" alt="CyberGyan Logo">
+        <p>VERIFYING ADMIN SESSION...</p>
+    </div>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="dashboard-layout" id="dashboardShell" hidden>
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar" aria-label="Admin Navigation">
+            <div class="sidebar-top">
+                <a href="admin.html" class="brand">
+                    <img src="images/logo/cybergyan-logo.png" alt="CyberGyan Logo" class="brand-logo">
+                    <div class="brand-wordmark">
+                        <span class="brand-name">Cyber<span>Gyan</span></span>
+                        <span class="brand-sub">Admin Panel</span>
+                    </div>
+                </a>
+                <button type="button" class="sidebar-close" id="sidebarCloseBtn" aria-label="Close navigation">&times;</button>
+            </div>
+
+            <span class="sidebar-label">Management</span>
+            <nav class="sidebar-nav">
+                <button type="button" class="nav-item active" data-view="overview">
+                    <span class="nav-item-left">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                        </svg>
+                        <span>Overview</span>
+                    </span>
+                </button>
+
+                <button type="button" class="nav-item" data-view="contacts">
+                    <span class="nav-item-left">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span>Contacts</span>
+                    </span>
+                    <span class="nav-badge" id="navContactsBadge">0</span>
+                </button>
+
+                <button type="button" class="nav-item" data-view="events">
+                    <span class="nav-item-left">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <span>Events</span>
+                    </span>
+                    <span class="nav-badge" id="navEventsBadge">0</span>
+                </button>
+
+                <a href="https://forms.gle/5eeLu7zCbdwb7B8v6" target="_blank" rel="noopener noreferrer" class="nav-item">
+                    <span class="nav-item-left">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                        <span>Membership Form</span>
+                    </span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="admin-profile">
+                    <div class="admin-avatar" id="adminAvatar">A</div>
+                    <div class="admin-profile-meta">
+                        <span class="admin-profile-name" id="adminUsernameLabel">admin</span>
+                        <span class="admin-profile-role">ROLE_ADMIN</span>
+                    </div>
+                </div>
+
+                <a href="index.html" class="sidebar-link" target="_blank" rel="noopener noreferrer">
+                    <span>Public Website</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </a>
+
+                <button type="button" class="btn btn-danger-ghost btn-sm" id="logoutBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="dashboard-main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="menu-toggle" id="menuToggleBtn" aria-label="Open navigation">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <div>
+                        <h1 class="page-title" id="pageTitle">Overview</h1>
+                        <p class="page-subtitle" id="pageSubtitle">Live contact submission metrics from MySQL</p>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="globalRefreshBtn" title="Refresh records">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <polyline points="1 20 1 14 7 14"></polyline>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                        </svg>
+                        <span class="btn-label">Refresh</span>
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="dashboard-content">
+                <div id="dashboardAlert" class="alert" role="alert" hidden></div>
+
+                <!-- OVERVIEW VIEW -->
+                <section class="view-section" id="view-overview" aria-label="Overview">
+                    <div class="stats-grid">
+                        <article class="stat-card glass-panel">
+                            <div class="stat-top">
+                                <span class="stat-label">Total Contacts</span>
+                                <span class="stat-icon" aria-hidden="true">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                </span>
+                            </div>
+                            <div class="stat-value" id="statTotalContacts">--</div>
+                            <span class="stat-hint">Table: Contacts</span>
+                        </article>
+
+                        <article class="stat-card glass-panel">
+                            <div class="stat-top">
+                                <span class="stat-label">Submitted Today</span>
+                                <span class="stat-icon" aria-hidden="true">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                </span>
+                            </div>
+                            <div class="stat-value" id="statContactsToday">--</div>
+                            <span class="stat-hint">Since 00:00 local time</span>
+                        </article>
+
+                        <article class="stat-card glass-panel">
+                            <div class="stat-top">
+                                <span class="stat-label">Last 7 Days</span>
+                                <span class="stat-icon amber" aria-hidden="true">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                                </span>
+                            </div>
+                            <div class="stat-value" id="statContactsWeek">--</div>
+                            <span class="stat-hint" id="statLatestHint">Latest: --</span>
+                        </article>
+
+                        <article class="stat-card glass-panel">
+                            <div class="stat-top">
+                                <span class="stat-label">Total Events</span>
+                                <span class="stat-icon" aria-hidden="true">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                </span>
+                            </div>
+                            <div class="stat-value" id="statTotalEvents">--</div>
+                            <span class="stat-hint" id="statEventsBreakdown">Published: 0 &bull; Draft: 0</span>
+                        </article>
+                    </div>
+
+                    <section class="panel-card glass-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Recent Contact Submissions</h2>
+                                <p class="panel-subtitle">Latest 8 inquiries from the public Contact form</p>
+                            </div>
+                            <div class="toolbar">
+                                <button type="button" class="btn btn-secondary btn-sm" data-goto="contacts">View All Contacts</button>
+                            </div>
+                        </div>
+
+                        <div id="recentTableContainer"></div>
+                    </section>
+                </section>
+
+                <!-- CONTACTS VIEW -->
+                <section class="view-section" id="view-contacts" aria-label="Contact Management" hidden>
+                    <section class="panel-card glass-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Contact Submissions</h2>
+                                <p class="panel-subtitle" id="contactsCountLabel">Loading records...</p>
+                            </div>
+                            <div class="toolbar">
+                                <input type="search" class="search-input" id="contactSearch" placeholder="Search name, email, subject...">
+                                <button type="button" class="btn btn-secondary btn-sm" id="refreshContactsBtn">Refresh</button>
+                            </div>
+                        </div>
+
+                        <div id="contactsTableContainer"></div>
+                    </section>
+                </section>
+
+                <!-- EVENTS VIEW -->
+                <section class="view-section" id="view-events" aria-label="Event Management" hidden>
+                    <section class="panel-card glass-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title">Events Management</h2>
+                                <p class="panel-subtitle" id="eventsCountLabel">Loading events...</p>
+                            </div>
+                            <div class="toolbar">
+                                <div class="filter-pills" role="tablist" aria-label="Filter events by status">
+                                    <button type="button" class="pill-btn active" data-event-filter="ALL">All</button>
+                                    <button type="button" class="pill-btn" data-event-filter="PUBLISHED">Published</button>
+                                    <button type="button" class="pill-btn" data-event-filter="DRAFT">Draft</button>
+                                    <button type="button" class="pill-btn" data-event-filter="ARCHIVED">Archived</button>
+                                </div>
+                                <input type="search" class="search-input" id="eventSearch" placeholder="Search title, location...">
+                                <button type="button" class="btn btn-secondary btn-sm" id="refreshEventsBtn">Refresh</button>
+                                <button type="button" class="btn btn-primary btn-sm" id="addEventBtn">+ Add Event</button>
+                            </div>
+                        </div>
+
+                        <div id="eventsTableContainer"></div>
+                    </section>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Detail Modal (Contacts & Events) -->
+    <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-tag" id="modalTag">DETAILS</span>
+                    <h2 class="modal-title" id="modalTitle">Contact Submission</h2>
+                </div>
+                <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+            </div>
+
+            <div class="modal-body" id="modalBody"></div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" id="modalDismissBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Create / Edit Modal -->
+    <div class="modal-backdrop" id="eventFormModal" role="dialog" aria-modal="true" aria-labelledby="eventFormTitle" hidden>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-tag" id="eventFormTag">NEW EVENT</span>
+                    <h2 class="modal-title" id="eventFormTitle">Create Event</h2>
+                </div>
+                <button type="button" class="modal-close" id="eventFormCloseBtn" aria-label="Close modal">&times;</button>
+            </div>
+
+            <form id="eventForm" novalidate>
+                <div class="modal-body">
+                    <div id="eventFormAlert" class="alert" role="alert" hidden></div>
+
+                    <div class="form-group">
+                        <label for="eventTitle">Event Title <span class="required-star">*</span></label>
+                        <input type="text" id="eventTitle" name="title" class="input-control" maxlength="160" placeholder="e.g. CyberGyan CTF Workshop 2026" required>
+                        <small class="field-error" id="error-event-title"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventDescription">Description <span class="required-star">*</span></label>
+                        <textarea id="eventDescription" name="description" class="input-control textarea-control" rows="4" maxlength="3000" placeholder="Describe the event agenda, speakers, or learning objectives..." required></textarea>
+                        <small class="field-error" id="error-event-description"></small>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="eventDate">Event Date <span class="required-star">*</span></label>
+                            <input type="date" id="eventDate" name="eventDate" class="input-control" required>
+                            <small class="field-error" id="error-event-eventDate"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventTime">Event Time <span class="optional-tag">(optional)</span></label>
+                            <input type="text" id="eventTime" name="eventTime" class="input-control" maxlength="80" placeholder="e.g. 10:00 AM – 1:00 PM IST">
+                            <small class="field-error" id="error-event-eventTime"></small>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="eventStatus">Publication Status</label>
+                            <select id="eventStatus" name="published" class="select-control">
+                                <option value="false">Draft (hidden from public)</option>
+                                <option value="true">Published (visible publicly)</option>
+                            </select>
+                            <small class="field-error" id="error-event-published"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventRegStatus">Registration Status</label>
+                            <select id="eventRegStatus" name="registrationStatus" class="select-control">
+                                <option value="HIDDEN">Hidden (show no registration control)</option>
+                                <option value="OPEN">Open (show Register button if URL set)</option>
+                                <option value="CLOSED">Closed (show Registration Closed)</option>
+                            </select>
+                            <small class="field-error" id="error-event-registrationStatus"></small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventLocation">Venue / Location <span class="optional-tag">(optional)</span></label>
+                        <input type="text" id="eventLocation" name="location" class="input-control" maxlength="160" placeholder="e.g. Online Meet or Campus Auditorium">
+                        <small class="field-error" id="error-event-location"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventPosterFile">Event Poster <span class="optional-tag">(optional &bull; JPG, JPEG, PNG, WebP &bull; max 5 MB)</span></label>
+                        <div class="poster-upload-area">
+                            <input
+                                type="file"
+                                id="eventPosterFile"
+                                name="poster"
+                                class="poster-file-input"
+                                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                            >
+                            <div class="poster-preview-box" id="posterPreviewBox" hidden>
+                                <img src="" alt="Event poster preview" id="posterPreviewImg" class="poster-preview-img">
+                                <div class="poster-preview-meta">
+                                    <span class="mono-tag" id="posterPreviewLabel">Preview</span>
+                                    <button type="button" class="btn btn-danger-ghost btn-sm" id="posterClearBtn">Remove</button>
+                                </div>
+                            </div>
+                            <p class="poster-helper-text" id="posterHelperText">No poster selected. Leave blank to keep the existing poster when editing, or show the fallback image on the website.</p>
+                        </div>
+                        <small class="field-error" id="error-event-poster"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventRegistrationUrl">Registration Link <span class="optional-tag">(optional &bull; https://...)</span></label>
+                        <input type="url" id="eventRegistrationUrl" name="registrationUrl" class="input-control" maxlength="500" placeholder="https://forms.gle/...">
+                        <small class="field-error" id="error-event-registrationUrl"></small>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="eventAgendaUrl">Agenda Link <span class="optional-tag">(optional)</span></label>
+                            <input type="text" id="eventAgendaUrl" name="agendaUrl" class="input-control" maxlength="500" placeholder="https://... or images/events/...">
+                            <small class="field-error" id="error-event-agendaUrl"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventBrochureUrl">Brochure Link <span class="optional-tag">(optional)</span></label>
+                            <input type="text" id="eventBrochureUrl" name="brochureUrl" class="input-control" maxlength="500" placeholder="https://... or images/events/...">
+                            <small class="field-error" id="error-event-brochureUrl"></small>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="eventFeatured" name="featured">
+                        <label for="eventFeatured">
+                            <strong>Set as Featured Conference</strong>
+                            <span class="optional-tag">(Displays in the full-width Conference Details box; replaces any previous featured event. Requires Published status.)</span>
+                        </label>
+                    </div>
+                    <small class="field-error" id="error-event-featured"></small>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" id="eventFormCancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-sm" id="eventFormSubmitBtn">
+                        <span class="btn-label">Save Event</span>
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-backdrop" id="confirmDeleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle" hidden>
+        <div class="modal-dialog modal-dialog-sm">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-tag">CONFIRM DELETE</span>
+                    <h2 class="modal-title" id="deleteModalTitle">Delete Event?</h2>
+                </div>
+                <button type="button" class="modal-close" id="deleteCloseBtn" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="deleteModalMessage" class="detail-value">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" id="deleteCancelBtn">Cancel</button>
+                <button type="button" class="btn btn-danger btn-sm" id="deleteConfirmBtn">
+                    <span class="btn-label">Delete Event</span>
+                    <span class="btn-spinner" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

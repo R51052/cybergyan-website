@@ -1,0 +1,160 @@
+
+
+
+:root {
+    --brand-green: #16a36a;
+    --brand-green-dark: #08794c;
+    --surface-main: #0c1210;
+    --surface-card: #151e19;
+    --text-primary: #f4f7f5;
+    --text-secondary: #aab8af;
+    --border-soft: rgba(255,255,255,0.09);
+
+    --font-display: "Inter", sans-serif;
+    --font-body: "Inter", sans-serif;
+}
+
+/* Typography */
+body {
+    font-family: "Inter", sans-serif;
+    line-height: 1.7;
+    letter-spacing: -0.2px;
+}
+
+h1, h2, h3, h4 {
+    font-family: "Inter", sans-serif;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+}
+
+/* Navigation */
+.navbar {
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.nav-link {
+    transition: color 0.25s ease;
+}
+
+.nav-link:hover {
+    color: var(--brand-green);
+}
+
+/* Hero section */
+.hero {
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(22,163,106,0.13),
+            transparent 40%
+        ),
+        var(--surface-main);
+}
+
+.hero-title {
+    letter-spacing: -2px;
+    line-height: 1.12;
+}
+
+.hero-subtitle {
+    color: var(--text-secondary);
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+/* Sections */
+.section {
+    padding-top: clamp(65px, 8vw, 110px);
+    padding-bottom: clamp(65px, 8vw, 110px);
+}
+
+.section-alt {
+    background: #101813;
+}
+
+/* Cards */
+.glass-card,
+.team-portrait-card,
+.oscp-card {
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.glass-card:hover,
+.team-portrait-card:hover,
+.oscp-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(22,163,106,0.55);
+    box-shadow: 0 14px 35px rgba(0,0,0,0.22);
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--brand-green);
+    border: 1px solid var(--brand-green);
+    border-radius: 8px;
+    transition: 0.25s ease;
+}
+
+.btn-primary:hover {
+    background: var(--brand-green-dark);
+    transform: translateY(-2px);
+}
+
+/* Forms */
+input,
+textarea,
+select {
+    font-family: inherit;
+    border-radius: 8px;
+    border: 1px solid var(--border-soft);
+    transition: border-color 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--brand-green);
+    box-shadow: 0 0 0 3px rgba(22,163,106,0.12);
+}
+
+/* Images */
+.team-portrait-card img,
+.mentor-photo img,
+.oscp-photo img {
+    object-fit: cover;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .section {
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .hero-title {
+        letter-spacing: -1px;
+    }
+
+    .container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
