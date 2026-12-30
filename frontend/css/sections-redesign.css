@@ -1,0 +1,365 @@
+
+:root {
+    --cg-green: #00e887;
+    --cg-green-soft: rgba(0, 232, 135, 0.12);
+    --cg-border: rgba(0, 232, 135, 0.22);
+    --cg-card: #111a17;
+    --cg-text: #f4f7f5;
+    --cg-muted: #a5b1aa;
+}
+
+
+#learning-areas {
+    padding: 110px 0;
+}
+
+#learning-areas .section-header {
+    margin-bottom: 50px;
+}
+
+#learning-areas .section-title {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 850;
+    letter-spacing: -1.8px;
+}
+
+#learning-areas .bento-grid {
+    display: grid;
+    gap: 22px;
+}
+
+#learning-areas .bento-card {
+    position: relative;
+    min-height: 290px;
+    border: 1px solid var(--cg-border);
+    border-radius: 22px;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--cg-card);
+    transition: border-color .35s ease,
+                box-shadow .35s ease;
+}
+
+#learning-areas .bento-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 290px;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+#learning-areas .bento-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(5, 12, 9, .08) 5%,
+        rgba(5, 12, 9, .55) 45%,
+        rgba(5, 12, 9, .96) 100%
+    );
+    z-index: 0;
+}
+
+#learning-areas .bento-content {
+    position: relative;
+    z-index: 1;
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 28px;
+}
+
+#learning-areas .bento-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: auto;
+}
+
+#learning-areas .bento-num {
+    color: var(--cg-green);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+#learning-areas .domain-tag {
+    color: #d9fbea;
+    background: rgba(0, 232, 135, .12);
+    border: 1px solid rgba(0, 232, 135, .3);
+    border-radius: 30px;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#learning-areas .bento-card h3 {
+    color: #fff;
+    font-size: clamp(21px, 2vw, 27px);
+    font-weight: 800;
+    margin: 30px 0 10px;
+}
+
+#learning-areas .bento-card p {
+    color: rgba(255,255,255,.78);
+    line-height: 1.7;
+    max-width: 480px;
+    margin: 0;
+}
+
+#learning-areas .bento-card:hover {
+    border-color: var(--cg-green);
+    box-shadow: 0 18px 45px rgba(0, 232, 135, .13);
+}
+
+#learning-areas .bento-card:hover img {
+    transform: scale(1.06);
+}
+
+/* =====================================================
+   2. BUILT FOR HANDS-ON GROWTH — COMMUNITY
+===================================================== */
+
+#community {
+    padding: 110px 0;
+}
+
+#community .section-header {
+    max-width: 780px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+#community .section-title {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 850;
+    letter-spacing: -1.8px;
+}
+
+#community .perks-grid {
+    display: grid;
+    gap: 25px;
+}
+
+#community .perk-card {
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--cg-border);
+    border-radius: 20px;
+    background: var(--cg-card);
+    transition: transform .35s ease,
+                border-color .35s ease,
+                box-shadow .35s ease;
+}
+
+#community .perk-img-wrap {
+    height: 210px;
+    overflow: hidden;
+    position: relative;
+}
+
+#community .perk-img-wrap img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .55s ease;
+}
+
+#community .perk-body {
+    padding: 24px;
+}
+
+#community .perk-body h3 {
+    color: var(--cg-text);
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0 0 12px;
+}
+
+#community .perk-body p {
+    color: var(--cg-muted);
+    line-height: 1.75;
+    font-size: 14px;
+    margin: 0;
+}
+
+#community .perk-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--cg-green);
+    box-shadow: 0 18px 40px rgba(0, 232, 135, .12);
+}
+
+#community .perk-card:hover .perk-img-wrap img {
+    transform: scale(1.07);
+}
+
+/* =====================================================
+   3. THE PEOPLE POWERING CYBERGYAN — TEAM
+===================================================== */
+
+#team {
+    padding: 110px 0;
+}
+
+#team .section-title {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 850;
+    letter-spacing: -1.8px;
+}
+
+#team .team-header-row {
+    margin-bottom: 50px;
+}
+
+#team .team-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+#team .team-portrait-card {
+    position: relative;
+    min-width: 0;
+    height: 370px;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid var(--cg-border);
+    background: var(--cg-card);
+    transition: transform .35s ease,
+                border-color .35s ease,
+                box-shadow .35s ease;
+}
+
+#team .team-portrait-card img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform .55s ease;
+}
+
+#team .team-portrait-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 22px 18px;
+    background: linear-gradient(
+        180deg,
+        transparent 40%,
+        rgba(3, 10, 7, .88) 100%
+    );
+}
+
+#team .team-portrait-overlay h4 {
+    color: white;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0;
+}
+
+#team .icon-circle-link {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--cg-green);
+    background: rgba(0, 232, 135, .12);
+    border: 1px solid var(--cg-border);
+    transition: background .25s ease,
+                color .25s ease;
+}
+
+#team .icon-circle-link:hover {
+    color: #07120c;
+    background: var(--cg-green);
+}
+
+#team .team-portrait-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--cg-green);
+    box-shadow: 0 18px 40px rgba(0, 232, 135, .14);
+}
+
+#team .team-portrait-card:hover img {
+    transform: scale(1.06);
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 1000px) {
+    #team .team-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    #learning-areas,
+    #community,
+    #team {
+        padding: 70px 0;
+    }
+
+    #learning-areas .bento-grid,
+    #community .perks-grid {
+        gap: 17px;
+    }
+
+    #team .team-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    #team .team-portrait-card {
+        height: 310px;
+    }
+
+    #community .perk-img-wrap {
+        height: 190px;
+    }
+
+    #learning-areas .bento-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    #team .team-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    #team .team-portrait-card {
+        height: 380px;
+    }
+
+    #learning-areas .bento-card,
+    #learning-areas .bento-card img,
+    #learning-areas .bento-content {
+        min-height: 270px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #learning-areas .bento-card,
+    #learning-areas .bento-card img,
+    #community .perk-card,
+    #community .perk-img-wrap img,
+    #team .team-portrait-card,
+    #team .team-portrait-card img {
+        transition: none;
+    }
+}
